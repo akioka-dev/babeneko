@@ -1,0 +1,197 @@
+/* index.html 専用。配色はキービジュアルから採る（空・ヘルメットの黄・主人公の黒・ロゴの縁の濃茶） */
+.home {
+  --sky: #1c7fe0;
+  --sky-pale: #a9dcf8;
+  --helmet: #ffcf33;
+  --ink: #2b1a10;
+  --box: #10102a; /* ゲーム内の会話テキストボックスと同じ色 */
+  color-scheme: light;
+  position: relative;
+  background: var(--sky);
+  color: var(--ink);
+}
+/* ゲーム内と同じ肉球の壁紙を、左右の余白に薄く敷く */
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("images/paw-wallpaper.svg");
+  opacity: 0.13;
+}
+.home { isolation: isolate; }
+.sheet {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.hero { position: relative; }
+.hero-art { display: block; width: 100%; height: auto; }
+.hero h1 {
+  position: absolute;
+  /* ゲームのタイトル画面と同じく、左右中央・高さ20%にロゴの中心を置く */
+  top: 20%;
+  left: 50%;
+  width: 38%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+}
+.hero h1 img { width: 100%; height: auto; }
+.lang-select {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.talk {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: end;
+  gap: 24px;
+  padding: 0 48px 0 24px;
+  background: var(--sky-pale);
+}
+.talk-cat {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 立ち絵の上の余白を詰める */
+  margin-top: -40px;
+}
+.talk-body { align-self: center; padding: 40px 0; }
+.talk-box {
+  position: relative;
+  padding: 36px 28px 24px;
+  background: var(--box);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: bold;
+}
+.talk-box p { margin: 0; }
+.talk-box .talk-name {
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  padding: 2px 20px;
+  background: var(--helmet);
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.talk-note { margin: 20px 0 0; }
+
+.comic {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  background: var(--ink);
+}
+.koma { position: relative; margin: 0; overflow: hidden; }
+.koma-large { grid-row: span 2; }
+.koma img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.koma figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 90%;
+  padding: 6px 14px;
+  background: #fff;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.koma-large figcaption { font-size: 1.35rem; padding: 10px 20px; }
+
+.info {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 32px 64px;
+  padding: 48px 48px 32px;
+  background: var(--helmet);
+}
+.info h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.4; }
+.info p { margin: 0 0 12px; }
+.info a { color: inherit; text-underline-offset: 4px; }
+.info a:hover { background: #fff; }
+.release { margin: 0; }
+.release div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.release dd { margin: 0; font-weight: bold; }
+.links { margin: 0; padding: 0; list-style: none; }
+.links li { margin: 0; padding: 6px 0; }
+
+/* フッターの上を労働猫が歩く。スプライトは 5列×2行・10コマ */
+.parade {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+  background: var(--helmet);
+}
+.parade i {
+  position: absolute;
+  bottom: -9px; /* コマの足元の余白ぶん沈めて接地させる */
+  left: -100px;
+  width: 96px;
+  height: 96px;
+  background: url("images/worker_walk.png") 0 0 / 480px 192px no-repeat;
+  animation: step 0.9s step-end infinite, walk 26s linear infinite;
+}
+.parade i:nth-child(2) { animation-delay: -0.3s, -2.6s; }
+.parade i:nth-child(3) { animation-delay: -0.6s, -13s; }
+@keyframes walk { to { left: 100%; } }
+@keyframes step {
+  0%  { background-position: 0 0; }
+  10% { background-position: -96px 0; }
+  20% { background-position: -192px 0; }
+  30% { background-position: -288px 0; }
+  40% { background-position: -384px 0; }
+  50% { background-position: 0 -96px; }
+  60% { background-position: -96px -96px; }
+  70% { background-position: -192px -96px; }
+  80% { background-position: -288px -96px; }
+  90% { background-position: -384px -96px; }
+}
+.home footer { margin: 0; padding: 16px; background: var(--ink); color: #fff; }
+
+@media (max-width: 640px) {
+  /* 縦版キービジュアルは塔が中央上にあるため、ロゴは塔の上に重ねる。右上の言語選択を避けて少し下げる */
+  .hero h1 { top: 11%; width: 72%; transform: translateX(-50%); }
+  .talk { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
+  .talk-cat { width: 210px; margin: -20px auto 0; }
+  .talk-body { padding: 0 0 28px; }
+  .talk-box { padding: 32px 18px 18px; font-size: 1.1rem; }
+  .comic { grid-template-columns: 1fr 1fr; }
+  .koma-large { grid-row: auto; grid-column: 1 / -1; }
+  .koma-large figcaption { font-size: 1.05rem; padding: 6px 14px; }
+  .koma figcaption { max-width: 100%; }
+  .koma:not(.koma-large) figcaption { font-size: 0.85rem; padding: 4px 8px; }
+  .info { grid-template-columns: 1fr; padding: 32px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parade i { animation: none; left: 12%; }
+  .parade i:nth-child(2) { left: 24%; }
+  .parade i:nth-child(3) { left: 70%; }
+}
+/* 英語は和文フォントの欧文字形にならないよう、欧文フォントを先に置く */
+.home:lang(en) { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+.lang-select[hidden] { display: none; }
+/* 選択中の項目はブラウザ既定の文字色だと地の色に埋もれることがあるため、地と文字の色を両方指定する */
+.lang-select option { background: #fff; color: var(--ink); }
+.lang-select option:checked { background: var(--helmet); color: var(--ink); }

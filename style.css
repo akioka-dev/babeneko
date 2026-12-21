@@ -4,7 +4,7 @@
   --fg: #1a1a1a;
   --muted: #555555;
   --border: #dddddd;
-  --accent: #6b46c1;
+  --accent: #a33d16;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -12,7 +12,7 @@
     --fg: #e8e8e8;
     --muted: #aaaaaa;
     --border: #3a3a3a;
-    --accent: #b794f4;
+    --accent: #ffb347;
   }
 }
 * { box-sizing: border-box; }
@@ -43,8 +43,6 @@ body {
 }
 h1 {
   font-size: 1.6em;
-  border-bottom: 3px solid var(--accent);
-  padding-bottom: 12px;
   margin-bottom: 8px;
 }
 h1 .sub {
@@ -75,14 +73,10 @@ h1 .sub {
   flex-wrap: wrap;
 }
 .lang-nav a {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  text-decoration: none;
   color: var(--fg);
   font-size: 0.9em;
 }
-.lang-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.lang-nav a:hover { color: var(--accent); }
 section.doc {
   margin-bottom: 64px;
 }
@@ -93,8 +87,6 @@ h2.doc-title {
 }
 h3 {
   font-size: 1.1em;
-  border-left: 4px solid var(--accent);
-  padding-left: 10px;
   margin-top: 32px;
 }
 table {
@@ -115,7 +107,7 @@ li { margin-bottom: 6px; }
 a.link { color: var(--accent); }
 hr.divider {
   border: none;
-  border-top: 2px dashed var(--border);
+  border-top: 1px solid var(--border);
   margin: 64px 0;
 }
 footer {
@@ -125,56 +117,3 @@ footer {
   margin-top: 60px;
 }
 
-/* index.html 専用: リンク一覧カード */
-.link-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 40px;
-}
-.link-list li {
-  margin-bottom: 12px;
-}
-.link-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  text-decoration: none;
-  color: var(--fg);
-}
-.link-card:hover { border-color: var(--accent); }
-.link-card .label {
-  font-weight: bold;
-}
-.link-card .desc {
-  color: var(--muted);
-  font-size: 0.85em;
-}
-.link-card .arrow {
-  color: var(--accent);
-  font-size: 1.2em;
-}
-.link-card.disabled {
-  opacity: 0.55;
-  cursor: default;
-  pointer-events: none;
-}
-.badge-soon {
-  display: inline-block;
-  font-size: 0.75em;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 2px 10px;
-  margin-left: 8px;
-}
-h2.section-heading {
-  font-size: 1.1em;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
-  margin: 40px 0 16px;
-}

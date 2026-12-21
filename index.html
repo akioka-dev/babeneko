@@ -3,87 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>バベ猫の塔 / Babel Cat's Tower</title>
+<title>バベ猫の塔</title>
+<meta name="description" content="『ポチ』という、犬のような名前の主人公（猫）による、放置系インクリメンタルゲーム。">
+<link rel="icon" href="images/logo_emblem.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-<div class="wrap">
+<body class="home">
+<!-- 本文は日本語が正本。他の言語は home.js が data-i18n の要素を書き換える -->
+<select id="lang" class="lang-select" aria-label="Language" autocomplete="off" hidden>
+  <option value="ja" lang="ja">日本語</option>
+  <option value="en" lang="en">English</option>
+  <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+  <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+  <option value="ko" lang="ko">한국어</option>
+</select>
+<div class="sheet">
 
-  <h1>バベ猫の塔<span class="sub">Babel Cat's Tower</span></h1>
-  <div class="updated">公式リンク集 / Official Links</div>
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/keyvisual_portrait.webp" width="1025" height="1366">
+      <img class="hero-art" src="images/keyvisual.webp" width="1366" height="768" data-i18n-alt="altHero" alt="レンガを抱えて走る三毛猫と、塔を建てるヘルメット姿の猫たち">
+    </picture>
+    <h1><img id="logo" src="images/logo_ja.svg" width="506" height="220" alt="バベ猫の塔"></h1>
+  </header>
 
-  <!-- ============================================================ -->
-  <!-- ストアリンク -->
-  <!-- ============================================================ -->
-  <h2 class="section-heading">ストア / Store</h2>
-  <ul class="link-list">
-    <li>
-      <span class="link-card disabled">
-        <span>
-          <span class="label">Steam</span><br>
-          <span class="desc">Windows版</span>
-        </span>
-        <span class="badge-soon">2027年3月発売予定 / Planned for March 2027</span>
-      </span>
-    </li>
-    <li>
-      <span class="link-card disabled">
-        <span>
-          <span class="label">Google Play</span><br>
-          <span class="desc">Android版</span>
-        </span>
-        <span class="badge-soon">2027年発売予定 / Planned for 2027</span>
-      </span>
-    </li>
-    <li>
-      <span class="link-card disabled">
-        <span>
-          <span class="label">App Store</span><br>
-          <span class="desc">iOS版</span>
-        </span>
-        <span class="badge-soon">2027年発売予定 / Planned for 2027</span>
-      </span>
-    </li>
-  </ul>
+  <main>
+    <!-- ゲーム内の会話シーンと同じ「立ち絵＋テキストボックス」の形。文面は store-listing/<言語>.md §3.1 から採る -->
+    <section class="talk">
+      <img class="talk-cat" src="images/protagonist_normal.webp" width="512" height="768" alt="">
+      <div class="talk-body">
+        <div class="talk-box">
+          <p class="talk-name" data-i18n="name">ポチ</p>
+          <p data-i18n="quote">「天まで届く高～い塔を作り、全ての猫たちを見下ろせば、きっと我が輩の心も癒えるに違いない！」</p>
+        </div>
+        <p class="talk-note"><span data-i18n="intro">『ポチ』という、犬のような名前の主人公（猫）による、放置系インクリメンタルゲーム。</span><br><span data-i18n="start">今ここに建設開始！</span></p>
+      </div>
+    </section>
 
-  <!-- ============================================================ -->
-  <!-- 法的情報・サポート -->
-  <!-- ============================================================ -->
-  <h2 class="section-heading">法的情報・サポート / Legal &amp; Support</h2>
-  <ul class="link-list">
-    <li>
-      <a class="link-card" href="privacy-policy.html">
-        <span>
-          <span class="label">プライバシーポリシー</span><br>
-          <span class="desc">Privacy Policy</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </li>
-    <li>
-      <a class="link-card" href="terms.html">
-        <span>
-          <span class="label">利用規約</span><br>
-          <span class="desc">Terms of Service</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </li>
-    <li>
-      <a class="link-card" href="https://forms.gle/xiqoQyYzVrwu3zVa7" target="_blank" rel="noopener">
-        <span>
-          <span class="label">バグ報告・ご意見</span><br>
-          <span class="desc">Bug Report / Feedback</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </li>
-  </ul>
+    <!-- 漫画のコマ割り。大きいコマ1つ＋小さいコマ2つ -->
+    <section class="comic">
+      <figure class="koma koma-large">
+        <img src="images/pa_natural_collapse_normal.webp" width="640" height="640" data-i18n-alt="altCollapse" alt="崩れる塔から逃げる労働猫たち" loading="lazy">
+        <figcaption data-i18n="collapse">何度崩れても立て直し、プレステージでどんどん強化</figcaption>
+      </figure>
+      <figure class="koma">
+        <img src="images/lure_group_01.webp" width="360" height="360" data-i18n-alt="altIdle" alt="塔の絵の看板を指さす労働猫" loading="lazy">
+        <figcaption data-i18n="idle">労働猫に任せて放置するだけ</figcaption>
+      </figure>
+      <figure class="koma">
+        <img src="images/hunt_group_01.webp" width="360" height="360" data-i18n-alt="altHunt" alt="爪を振りかざして飛びかかる猫" loading="lazy">
+        <figcaption data-i18n="hunt">狩って狩って狩りまくれ</figcaption>
+      </figure>
+    </section>
 
-  <footer>
-    &copy; 2026 aki
-  </footer>
+    <section class="info">
+      <div>
+        <h2 data-i18n="release">発売予定</h2>
+        <dl class="release">
+          <div><dt>Steam (Windows)</dt><dd data-i18n="steamDate">2027年</dd></div>
+          <div><dt>Google Play (Android)</dt><dd data-i18n="googleDate">2027年</dd></div>
+          <div><dt>App Store (iOS)</dt><dd data-i18n="appleDate">2027年</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 data-i18n="support">サポート</h2>
+        <ul class="links">
+          <li><a href="https://forms.gle/xiqoQyYzVrwu3zVa7" target="_blank" rel="noopener" data-i18n="bugReport">バグ報告・ご意見</a></li>
+          <li><a href="terms.html#ja" data-legal="terms.html" data-i18n="terms">利用規約</a></li>
+          <li><a href="privacy-policy.html#ja" data-legal="privacy-policy.html" data-i18n="privacy">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="parade" aria-hidden="true"><i></i><i></i><i></i></div>
+  <footer>&copy; 2026 aki</footer>
 
 </div>
+<script src="home.js"></script>
 </body>
 </html>

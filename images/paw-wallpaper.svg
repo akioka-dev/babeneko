@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <!--
+    継ぎ目なくタイル状に敷き詰められるよう、傾いた格子が 480px ごとに元の位置へ戻る角度・間隔にしている。
+    条件: 480 = n × 格子間隔 × √(a² + b²)、角度 = atan(b / a)（a, b は整数）。
+    ここでは a=4, b=1 の2周期ぶん（8, 2）: 角度 atan(1/4) ≈ 14.036°、実効間隔 480/√68 ≈ 58.21px（= 60 × 0.97014）。
+    角度・scale を変える場合もこの条件を満たすこと（満たさないとタイル境界で模様がずれる）。
+  -->
+  <defs>
+    <pattern id="paw" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(14.0362435) scale(0.97014250)">
+      <g fill="#ffffff">
+        <!-- 肉球本体（掌球） -->
+        <ellipse cx="30" cy="39" rx="11" ry="9" />
+        <!-- 指球x4 -->
+        <ellipse cx="17" cy="21" rx="5" ry="6" />
+        <ellipse cx="27" cy="14" rx="5" ry="6" />
+        <ellipse cx="39" cy="14" rx="5" ry="6" />
+        <ellipse cx="49" cy="21" rx="5" ry="6" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#paw)" />
+</svg>
